@@ -6,17 +6,28 @@ min_ai: 10 # Минимальное количество ботов в патр�
 max_ai: 15 # Максимальное количество ботов в патруле
 patrol_multiplier: 2 # Коэффициент количества патрулей/группировок (2 - в 2 раза больше, если поставить значение выше, сервак может лагать)
 respawn_time: 600.0 # Время респавна в секундах (600 = 10 минут)
-min_waypoints: 3 # Минимальное количество Waypoints на нов
-max_waypoints: 7 # Максимальное количество Waypoints на но
+min_waypoints: 6 # Минимальное количество Waypoints на нов
+max_waypoints: 10 # Максимальное количество Waypoints на но
 map_min_coord: 250 # Минимальная координата X/Z на карте
 map_max_coord: 15000 # Максимальная координата X/Z на карте
-# mapMaxCoord = 15000 // Для ChernarusPlus
-# mapMaxCoord = 12800 // Для Livonia (Enoch)
-# mapMaxCoord = 12800 // Для Namalsk
-# mapMaxCoord = 20480 // Для Deer Isle
-# mapMaxCoord = 10240 // Для Esseker
-# mapMaxCoord = 20480 // Для Takistan
-# mapMaxCoord = 12800 // Для Banov
-# mapMaxCoord = 10240 // Для Pripyat
-# mapMaxCoord = 10240 // Для Valning
-# mapMaxCoord = 12288 // Для Iztek
+## mapMaxCoord = 15000 # Для ChernarusPlus
+## mapMaxCoord = 12800 # Для Livonia (Enoch)
+## mapMaxCoord = 12800 # Для Namalsk
+## mapMaxCoord = 20480 # Для NewHorizon ChernobylZone (NH Chernobyl)
+## mapMaxCoord = 20480 # Для Pripyat
+
+min_spacing: 160              # не ближе 160 м соседние точки
+jitter: 220                   # разброс от POI
+
+clamp_to_bounds: true # ограничение точек границами карты
+force_catmull_rom: true # сглаживание маршрута
+use_random_start: true # случайная стартовая точка маршрута
+
+# Путь к файлу csv, описывающий координат точек интереса патрулей
+# Вокруг них будут генерироваться маршруты для патрулей
+poi_files:
+  - "C:\\путь_к_серверу\\poi\\poi_pripyat.csv"   # формат: name,x,z (без заголовка)
+
+# Настройка зон, где не будут проходить маршруты патрулей
+no_go_rects:
+  - { x1: 6800, z1: 14800, x2: 7400, z2: 15400 }   # x1, z1 - крайний левый нижний угол прямоугольной зоны, крайний правый верхний угол
